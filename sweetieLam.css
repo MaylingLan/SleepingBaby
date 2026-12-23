@@ -1,0 +1,1334 @@
+@font-face {
+  font-family: 'MiskeiBitmap';
+  src: url('dreamyLamfonts/MisekiBitmap.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrainsMono';
+  src: url('dreamyLamfonts/JetBrainsMonobyJetBrains.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'RustyFantasy';
+  src: url('dreamyLamfonts/RustyFantasyby Blandkids.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --creamLam: #DEDDD3;
+  --sageLam: #63818D;
+  --navyLam: #486A80;
+  --mossLam: #5B6969;
+  --beigeLam: #ADA08E;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--beigeLam);
+  touch-action: none;
+}
+
+/* scene 1: whimsy Lam stage */
+.whimsyLam-stage {
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  background: var(--creamLam);
+}
+
+/* beige gingham */
+.whimsyLam-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  z-index: -1;
+  background-image: url('cuteLamimages/beigegingham.png');
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: left top;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* pastel paper over the whole background */
+.whimsyLam-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('cuteLamimages/pastelpaper.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: color-burn;
+  pointer-events: none;
+}
+
+.prettyLam-card {
+  background: linear-gradient(to bottom, var(--sageLam), var(--navyLam));
+  position: relative;
+  container-type: inline-size;
+}
+
+/* soft shadow */
+.lovelyLam-shadow {
+  filter: brightness(0) invert(0.7) blur(1.2cqw);
+  translate: 1cqw 1.6cqw;
+  opacity: 0.45;
+  mix-blend-mode: color-burn;
+}
+
+/* lovely Lam portrait */
+.lovelyLam-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transform-origin: 0 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* lovely Lam seal */
+.Lamseal-peel {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+}
+
+.Lamseal-flap {
+  filter: brightness(0.94) saturate(0.85);
+  z-index: 2;
+}
+
+/* magical Lam tags */
+.magicalLam-tag {
+  position: absolute;
+  z-index: 1;
+  font-family: 'MiskeiBitmap', monospace;
+  font-size: 6.6cqw;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tag-top {
+  left: 0;
+  bottom: calc(100% + 1.5cqw);
+  color: var(--beigeLam);
+}
+
+.tag-side {
+  right: calc(100% + var(--side-gap, 1.5cqw));
+  top: 80%;
+  transform: translateY(-50%);
+  color: var(--mossLam);
+}
+/* floating magical tag */
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -1.5cqw; }
+}
+
+.magicalLam-tag {
+  animation: float 4s ease-in-out infinite;
+}
+
+.tag-side {
+  animation-duration: 5s;
+  animation-delay: -1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magicalLam-tag { animation: none; }
+}
+
+/* whimsyLam: fluffy snow png */
+.snowyLam {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.fluffysnow {
+  --tw-n: 100;
+  --speed: 5;
+  --tw: calc(var(--tw-n) * 1cqw);
+  --th: calc(var(--tw) * 4 / 3);
+  --dur: calc(var(--tw-n) * 4 / var(--speed) * 1s);
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  background-size: var(--tw) var(--th);
+  animation: snowpuff var(--dur) linear infinite;
+}
+
+@keyframes snowpuff {
+  from { background-position: 0 0; }
+  to   { background-position: calc(var(--tw) * -4) calc(var(--th) * 3); }
+}
+
+.snow-m { background-image: url('cuteLamimages/fluffysnow_m.png'); --speed: 3; opacity: 1;    }
+.snow-a { background-image: url('cuteLamimages/fluffysnow_a.png'); --speed: 1.5; opacity: 0.7;  }
+.snow-l { background-image: url('cuteLamimages/fluffysnow_l.png'); --speed: 0.5; opacity: 0.45; }
+
+/* sparkly snow */
+.sparklysnow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  aspect-ratio: 1;
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  opacity: 0;
+  filter: drop-shadow(0 0 0.5cqw rgba(255, 255, 255, 0.9));
+  animation: sparkle-shoot var(--d) linear forwards;
+}
+
+/* star-shaped snowflake */
+.sparkle::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+/* shooting sparkle */
+.sparkle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10cqw;
+  height: 0.35cqw;
+  transform-origin: 0 50%;
+  transform: rotate(-45deg);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.9), transparent);
+}
+
+@keyframes sparkle-shoot {
+  0%   { opacity: 0; translate: 0 0; }
+  8%   { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; translate: calc(var(--dist) * -1) var(--dist); }
+}
+
+/* petite pins and thread canvas (covers the screen so pins can fall off the card) */
+#petiteLam-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* petite shadow layer (color-burn) */
+#petiteLam-shadow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* princessLam sticker */
+.princessLam-photo {
+  --photo-cx: 1.1275;
+  position: absolute;
+  left: calc(var(--photo-cx) * 100%);
+  top: 75%;
+  width: 88%;
+  aspect-ratio: 3 / 4;
+  translate: -50% -50%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.princessLam-bounce {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 90%;
+}
+
+.princessLam-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  -webkit-user-drag: none;
+}
+.princessLam-img.is-on { opacity: 1; }
+
+/* stars burst */
+.princessLam-star {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--s);
+  aspect-ratio: 1;
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0.6cqw rgba(255, 255, 255, 0.9));
+}
+.princessLam-star::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--c, #fff);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* caption overlay */
+.princessLam-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+/* caption */
+.princessLam-caption {
+  --cap-x: 1.45;
+  --cap-bg: #A4B8C9;
+  --cap-ink: #3C2F27;
+  position: absolute;
+  left: calc(var(--cap-x) * 100%);
+  top: 60%;
+  translate: 0 -50%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.35s, visibility 0.35s;
+}
+.princessLam-caption.is-shown {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* floating caption */
+.princessLam-float {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1cqw;
+  animation: float 4.5s ease-in-out infinite;
+}
+
+/* seperate frame */
+.princessLam-caption span {
+  display: block;
+  padding: 1.1cqw 2.4cqw 1.3cqw;
+  border-radius: 1.2cqw;
+  background: var(--cap-bg);
+  color: var(--cap-ink);
+  font-family: 'JetBrainsMono', Georgia, serif;
+  font-size: 4.6cqw;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .princessLam-float { animation: none; }
+}
+
+/* pink bow */
+.pinkLam-bow {
+  position: absolute;
+  left: 66.666%;
+  top: 33.333%;
+  width: 19cqw;
+  height: auto;
+  translate: -50% -50%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* scene 2: celestial Lam */
+.celestialLam {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--beigeLam);
+  cursor: default;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1s ease, visibility 0s linear 1s;
+}
+body.scene-2 .celestialLam {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 1s ease 0.3s;
+}
+
+body.scene-1-done .whimsyLam-stage,
+body.scene-1-done #petiteLam-canvas,
+body.scene-1-done #petiteLam-shadow,
+body.scene-1-done .princessLam-overlay {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestialLam,
+  body.scene-2 .celestialLam { transition: none; }
+}
+
+.celestialLam {
+  --u: 600px;
+  --frame-w: 300px;
+  --fs: 16px;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(to bottom, var(--creamLam), #DBDBD2);
+  cursor: default;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1s ease, visibility 0s linear 1s;
+}
+body.scene-2 .celestialLam {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 1s ease 0.3s;
+}
+
+/* pastel paper */
+.celestialLam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('cuteLamimages/pastelpaper.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: color-burn;
+  pointer-events: none;
+}
+
+/* celestial portraits */
+.adorableLam-portraits {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.adorableLam-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  -webkit-user-drag: none;
+}
+.adorableLam-portrait.is-on { opacity: 1; z-index: 2; }
+.adorableLam-portrait.is-prev { opacity: 1; z-index: 1; transition: none; }
+
+/* fairy Lam tags */
+.fairyLam-tag {
+  position: absolute;
+  z-index: 3;
+  margin: -0.15em -0.35em;
+  padding: 0.15em 0.35em;
+  border: 0;
+  background: none;
+  font-family: 'MiskeiBitmap', monospace;
+  font-size: calc(var(--u) * 0.0732);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0.06em 0.08em 0.12em var(--beigeLam);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: fairy-float 4s ease-in-out infinite;
+}
+.fairyLam-tag:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 4px;
+}
+.positioning-tag, .concept-tag { color: var(--beigeLam); }
+.imagery-tag, .craft-tag { color: var(--mossLam); }
+
+.imagery-tag { animation-duration: 4.6s; animation-delay: -1.2s; }
+.craft-tag { animation-duration: 5.2s; animation-delay: -2.4s; }
+.concept-tag { animation-duration: 4.2s; animation-delay: -0.6s; }
+
+@keyframes fairy-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 calc(var(--u) * -0.015); }
+}
+
+/* fairy Lam icons */
+.fairyLam-icon {
+  position: absolute;
+  z-index: 2;
+  width: calc(var(--u) * 0.18);
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* fairy Lam frames */
+.fairyLam-frame {
+  --bg: #DEDEDE;
+  --ink: var(--mossLam);
+  position: absolute;
+  z-index: 4;
+  width: var(--frame-w);
+  padding: calc(var(--fs) * 0.9) calc(var(--fs) * 1.15) calc(var(--fs) * 1.05);
+  border-radius: calc(var(--fs) * 0.8);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'JetBrainsMono', monospace;
+  font-size: var(--fs);
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.35s, visibility 0.35s;
+}
+.fairyLam-frame p { margin: 0; }
+.fairyLam-frame.is-shown { opacity: 1; visibility: visible; }
+
+.cloudgray-frame { --bg: #DEDEDE; --ink: var(--mossLam); }
+.icemint-frame { --bg: #9EB6B7; --ink: var(--mossLam); }
+.buttercream-frame { --bg: #D3CEBE; --ink: var(--beigeLam); }
+.blueberry-frame { --bg: #89afc0; --ink: var(--creamLam); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fairyLam-tag { animation: none; }
+  .celestialLam,
+  body.scene-2 .celestialLam { transition: none; }
+}
+
+.celestialLam.edit-icons .fairyLam-icon { pointer-events: auto; cursor: grab; }
+
+/* snowy twinkle */
+.snowytwinkle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowytwinkle i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  aspect-ratio: 1;
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  opacity: 0;
+  animation:
+    twinkle-drift var(--dr) ease-in-out var(--dl) infinite alternate,
+    twinkle-blink var(--bl) ease-in-out var(--dl) infinite;
+}
+
+/* soft round dot */
+.snowytwinkle i.dot {
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 calc(var(--s) * 1.2) var(--c);
+}
+
+/* 4-point star */
+.snowytwinkle i.star {
+  filter: drop-shadow(0 0 calc(var(--s) * 0.35) var(--c));
+}
+.snowytwinkle i.star::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--c);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+@keyframes twinkle-drift {
+  to { translate: var(--dx) var(--dy); }
+}
+
+@keyframes twinkle-blink {
+  0%, 100% { opacity: 0.12; scale: 0.6; rotate: 0deg; }
+  50%      { opacity: var(--o); scale: 1; rotate: 45deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowytwinkle i { animation: none; opacity: 0.5; }
+}
+
+/* ===== scene 3: eyeshadow palette ===== */
+.eyeshadowpalette {
+  --u: 600px;
+  --tag-fs: calc(var(--u) * 0.088);
+  --lane: calc(var(--tag-fs) * 1.7);
+  --gap: 3vmin;
+  --pan-scale: 0.8;
+  --tag-shade: var(--beigeLam);
+  --pan-top: 12.5vh;
+  --pan-bottom: 14vh;
+
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  isolation: isolate;
+  background: var(--creamLam);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1s ease, visibility 0s linear 1s;
+}
+body.scene-3 .eyeshadowpalette {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 1s ease;
+}
+
+/* gingham, full screen: half-screen wide, repeated */
+.eyeshadowpalette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('cuteLamimages/beigegingham.png');
+  background-size: 50% auto;
+  background-repeat: repeat;
+  background-position: left top;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* pastel paper over the gingham */
+.eyeshadowpalette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('cuteLamimages/pastelpaper.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: color-burn;
+  pointer-events: none;
+}
+
+/* grid: 4 columns x 2 rows */
+.dreampans {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 0.74fr 1fr 1fr 0.74fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "gp so lt vp"
+    "gp rt go vp";
+  column-gap: var(--gap);
+  row-gap: calc(var(--lane) + var(--gap) * 0.6);
+  padding: calc(var(--lane) + var(--pan-top)) 7vmin var(--pan-bottom);
+}
+
+.pancell { position: relative; min-width: 0; min-height: 0; --r: 2.4vmin; }
+.gildedpane     { grid-area: gp; --pan-bg: #A39289; }
+.stardustorb    { grid-area: so; --pan-bg: #5E4D3C; }
+.lazulitessera  { grid-area: lt; --pan-bg: #9EB6B7; }
+.velvetpane     { grid-area: vp; --pan-bg: #ADA08E; }
+.roselletessera { grid-area: rt; --pan-bg: #701415; }
+.glimmerorb     { grid-area: go; --pan-bg: #5E4D3C; }
+.stardustorb, .glimmerorb { --r: 50%; }
+.pancell { position: relative; min-width: 0; min-height: 0; --r: 2.4vmin;
+           --pan-inset-x: calc((1 - var(--pan-scale)) * 50%); }
+
+/* one pan */
+.dreampan {
+  position: absolute;
+    inset: 0 var(--pan-inset-x);
+  overflow: hidden;
+  clip-path: inset(0 round var(--r));
+  isolation: isolate;
+  container-type: size;
+  background: var(--pan-bg, #cfc8bb);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dreampan:focus-visible {
+  outline: 2px dashed var(--beigeLam);
+  outline-offset: -6px;
+}
+
+/* photos: crossfade */
+.pan-photos { position: absolute; inset: 0; z-index: 1; }
+.pan-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.pan-photo.is-on   { opacity: 1; z-index: 2; }
+.pan-photo.is-prev { opacity: 1; z-index: 1; transition: none; }
+
+.dreampan .snowyLam { z-index: 2; }
+.stardustorb .fluffysnow {
+  --dur: calc(var(--tw-n) * 4 / var(--speed) * 2s);
+}
+
+/* inner shade */
+.dreampans-shadow {
+  --edge: 3cqmin;
+  --shade-ink: rgba(160, 160, 160, 0.9);
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    linear-gradient(to right,  var(--shade-ink) 0, transparent var(--edge)),
+    linear-gradient(to bottom, var(--shade-ink) 0, transparent var(--edge));
+}
+
+.stardustorb .dreampans-shadow,
+.glimmerorb .dreampans-shadow {
+  background: none;
+  border-radius: 50%;
+  box-shadow: inset calc(var(--edge) * 0.9) calc(var(--edge) * 0.9) calc(var(--edge) * 1.3) 0 var(--shade-ink);
+  -webkit-mask-image: linear-gradient(135deg, #000 0%, #000 36%, transparent 64%);
+          mask-image: linear-gradient(135deg, #000 0%, #000 36%, transparent 64%);
+}
+
+/* glimmerorb: foil colours */
+.glimmerorb .dreampan {
+  --foil-dark:  #6B5242;
+  --foil-mid:   #97806b;
+  --foil-light: #b9a791;
+}
+
+/* matte pan surface under the foil */
+.metal-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-position: var(--gx, 0) var(--gy, 0);
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+}
+
+.foil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  -webkit-transform: translateZ(0);
+          transform: translateZ(0);
+  -webkit-filter:
+    drop-shadow(-0.28cqmin -0.28cqmin 0 rgba(20, 10, 5, 0.55))
+    drop-shadow(0.3cqmin 0.3cqmin 0 rgba(255, 232, 196, 0.38));
+          filter:
+    drop-shadow(-0.28cqmin -0.28cqmin 0 rgba(20, 10, 5, 0.55))
+    drop-shadow(0.3cqmin 0.3cqmin 0 rgba(255, 232, 196, 0.38));
+}
+
+.foil-fill {
+  --foil-travel: 0.3;
+
+  position: absolute;
+  inset: 0;
+
+  -webkit-mask-image: url('cuteLamimages/rosemessage.png');
+  mask-image: url('cuteLamimages/rosemessage.png');
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  background-color: var(--foil-mid);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    linear-gradient(115deg,
+      var(--foil-dark) 0%, var(--foil-mid) 17%, var(--foil-light) 34%,
+      var(--foil-dark) 50%, var(--foil-mid) 67%, var(--foil-light) 84%,
+      var(--foil-dark) 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 140px 140px, 320% 320%;
+  background-position:
+    0 0,
+    calc(50% + (var(--mx, 50%) - 50%) * var(--foil-travel))
+    calc(50% + (var(--my, 35%) - 50%) * var(--foil-travel));
+  background-blend-mode: overlay, normal;
+}
+
+/* luminous tags */
+.luminousLam-tag {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + var(--tag-fs) * 0.3);
+  font-family: 'RustyFantasy', monospace;
+  font-size: var(--tag-fs);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--beigeLam);
+  pointer-events: none;
+  user-select: none;
+  animation: luminous-float 4s ease-in-out infinite;
+}
+
+.luminousLam-tag.shade {
+  color: var(--tag-shade);
+  filter: blur(calc(var(--tag-fs) * 0.07));
+  mix-blend-mode: color-burn;
+  opacity: 0.9;
+}
+
+.luminousLam-tag,
+.luminousLam-tag.shade {
+  padding: 0.25em 0.45em;
+  overflow: visible;
+}
+.luminousLam-tag       { margin: -0.25em -0.45em; }
+.luminousLam-tag.shade { margin: -0.16em -0.45em -0.25em -0.38em; }
+
+.illustrations-tag { animation-duration: 4.2s; animation-delay: -0.4s; }
+.igstories-tag     { animation-duration: 4.8s; animation-delay: -1.6s; }
+.Thorne-tag        { animation-duration: 4.4s; animation-delay: -2.2s; }
+.comics-tag        { animation-duration: 5s;   animation-delay: -0.9s; }
+.SleepingBaby-tag  { animation-duration: 4.6s; animation-delay: -2.8s; }
+.rosemessage-tag   { animation-duration: 4.1s; animation-delay: -1.2s; }
+
+@keyframes luminous-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 calc(var(--u) * -0.015); }
+}
+
+/* dust canvas covers the whole screen so dust can spill past the pans */
+.dustLam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* portrait screens */
+@media (max-aspect-ratio: 1/1) {
+  .dreampans {
+    --gap: 2.6vmin;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 0.7fr 1fr 1fr 0.7fr;
+    grid-template-areas:
+      "gp gp"
+      "so lt"
+      "rt go"
+      "vp vp";
+    padding: calc(var(--lane) + 2.5vmin) 5vmin 4vmin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luminousLam-tag { animation: none; }
+  .eyeshadowpalette,
+  body.scene-3 .eyeshadowpalette { transition: none; }
+  .pan-photo { transition: none; }
+}
+
+.stardustorb .dreampan,
+.glimmerorb .dreampan {
+  clip-path: ellipse(50% 50% at 50% 50%);
+}
+
+/* ===== lowkeyLam ===== */
+.lowkeyLam {
+  --pw: 432px;
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+}
+body:not(.scene-3) .lowkeyLam { visibility: hidden; }
+
+.lowkeyItem {
+  --x: 0.5; --y: 0.5;
+  --rot: 0deg; --dx: 0px; --dy: 0px; --z: 1;
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: var(--pw);
+  translate: -50% -50%;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+  z-index: var(--z);
+  container-type: inline-size;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+  filter: drop-shadow(0 calc(var(--pw) * 0.025) calc(var(--pw) * 0.04) rgba(40, 25, 15, 0.38));
+}
+.lowkeyItem.is-dragging { cursor: grabbing; }
+.lowkeyItem.is-away { visibility: hidden; pointer-events: none; }
+
+.lowkeyImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.lowkeynote {
+  position: absolute;
+  inset: 0;
+  color: #ABCCD1;
+  pointer-events: none;
+}
+.lowkeyheading {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 22%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'RustyFantasy', Georgia, serif;
+  font-size: 10cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lowkeytext {
+  position: absolute;
+  left: 7%; right: 7%;
+  top: 21%; bottom: 6%;
+
+  overflow: hidden;
+  font-family: 'JetBrainsMono', monospace;
+  line-height: 1.35;
+  text-align: left;
+  font-size: 4cqw;
+}
+
+/* Thorne tag becomes a button */
+.luminousLam-tag.is-link { pointer-events: auto; cursor: pointer; }
+.luminousLam-tag.is-link:focus-visible { outline: 2px dashed currentColor; outline-offset: 6px; }
+.luminousLam-tag.is-link.is-busy       { opacity: 0.45; cursor: default; }
+.luminousLam-tag.shade.is-busy         { opacity: 0.4; }
+
+/* ===== lowkeyfilm ===== */
+.lowkeyItem.film {
+  --fw: 600px;
+  --fx: 50%; --fy: 0px;
+  --rot: -3deg;
+  --z: 5;
+  --note-fs: 3.8cqw; 
+  width: var(--fw);
+  left: var(--fx);
+  top: var(--fy);
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 calc(var(--fw) * 0.02) calc(var(--fw) * 0.035) rgba(40, 25, 15, 0.38));
+}
+.filmNote {
+  position: absolute;
+  left: 6.667%;
+  right: 6.667%;
+  top: calc(var(--at) / 20 * 100%);
+  text-align: justify;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.filmNote.burgundy { font-family: 'RustyFantasy', Georgia, serif; font-size: calc(var(--note-fs) * 1.5); color: #701415; }
+.filmNote.oatmilk  { font-family: 'JetBrainsMono', monospace;     font-size: var(--note-fs);             color: var(--beigeLam); }
+
+/* ===== lowkeyletter ===== */
+.lowkeyLetter {
+  --lw: 691px; --lh: 922px;
+  --lx: 0px; --ly: 0px;
+  --dx: 0px; --dy: 0px; --ox: 0px; --oy: 0px; --z: 4;
+  --lhead-fs: 30px; --ltext-fs: 12px;
+  --lline: 0.04;
+  --lscroll: 0px;
+  position: absolute;
+  left: var(--lx);
+  top: var(--ly);
+  width: var(--lw);
+  height: var(--lh);
+  z-index: var(--z);
+  perspective: calc(var(--lw) * 2.2);
+  transform: translate(calc(var(--dx) + var(--ox)), calc(var(--dy) + var(--oy)));
+  transform-origin: 25% 25%;
+  pointer-events: none;
+  will-change: transform;
+}
+.lowkeyLetter.is-away { visibility: hidden; }
+
+.letterSheet, .lq, .hb, .flap { transform-style: preserve-3d; }
+.letterSheet { position: absolute; inset: 0; pointer-events: none; }
+.lq   { position: absolute; left: 0; top: 0; width: calc(var(--lw) * 0.5); height: calc(var(--lh) * 0.5); }
+.hb   { position: absolute; left: 0; top: calc(var(--lh) * 0.5); width: calc(var(--lw) * 0.5); height: calc(var(--lh) * 0.5); transform-origin: 50% 0; }
+.flap { position: absolute; left: calc(var(--lw) * 0.5); top: 0; width: calc(var(--lw) * 0.5); height: var(--lh); transform-origin: 0 0; }
+
+.lf, .lb { position: absolute; inset: -0.4px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.lb {
+  transform: rotateY(180deg);
+  background: url('cuteLamimages/lowkeyletter_back.png') no-repeat;
+  background-size: 200% 200%;
+  background-position: calc((1 - var(--qc)) * 100%) calc(var(--qr) * 100%);
+}
+.lf::after, .lb::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: rgba(35, 22, 12, var(--sh, 0));
+}
+
+.lpage {
+  position: absolute;
+  width: var(--lw); height: var(--lh);
+  left: calc(var(--lw) * var(--qc) * -0.5);
+  top:  calc(var(--lh) * var(--qr) * -0.5);
+  color: #3C2F27;
+}
+.lpaper { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; -webkit-user-drag: none; }
+.lhead {
+  position: absolute; left: 8%; top: 0; height: 25%;
+  display: flex; align-items: center;
+  font-family: 'RustyFantasy', Georgia, serif;
+  font-size: var(--lhead-fs); line-height: 1; white-space: nowrap;
+  transform: rotate(-2deg); transform-origin: left center;
+}
+.lbody { position: absolute; left: 8%; right: 8%; top: 26%; bottom: 8%; overflow: hidden; }
+.lflow {
+  font-family: 'JetBrainsMono', monospace;
+  font-size: var(--ltext-fs);
+  line-height: calc(var(--lh) * var(--lline));
+  text-align: left;
+  transform: translateY(calc(var(--lscroll) * -1));
+}
+.lflow p { margin: 0 0 calc(var(--lh) * var(--lline)); }
+
+.letterShadow {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  box-shadow: 0 calc(var(--lw) * 0.02) calc(var(--lw) * 0.045) rgba(40, 25, 15, 0.4);
+  pointer-events: none;
+}
+.letterHit    { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: auto; touch-action: none; cursor: grab; }
+.letterHit.is-dragging { cursor: grabbing; }
+.letterHandle { position: absolute; display: none; pointer-events: auto; touch-action: none; }
+.letterHandle.h1 { cursor: ew-resize; }
+.letterHandle.h2 { cursor: ns-resize; }
+
+/* ===== lowkey message ===== */
+.lowkeymessage {
+  --P: 432px; 
+  --E: 475px;
+  --ex: 0px; --ey: 0px; --er: 0deg;
+  --env-back:  #B8B6AF;
+  --env-inner: #A9A7A0;
+  --env-front: #DEDEDE;
+  --msg-ink: #701415;
+  --plane: 0.1;
+}
+
+.lowkeymessage.env-away .msgPart { visibility: hidden; pointer-events: none; }
+
+.msgPart {
+  position: absolute;
+  left: 0; top: 0;
+  width: var(--E);
+  height: var(--E);
+  translate: -50% -50%;
+  transform: translate(var(--ex), var(--ey)) rotate(var(--er));
+  pointer-events: none;
+  will-change: transform;
+}
+.msgShape, .msgFace { pointer-events: auto; touch-action: none; cursor: grab; }
+.msgShape { position: absolute; inset: 0; }
+
+.msgBack { filter: drop-shadow(0 calc(var(--E) * 0.03) calc(var(--E) * 0.05) rgba(40, 25, 15, 0.38)); }
+.msgBack .msgShape { background: var(--env-back); }
+
+/* the pocket: everything except the top triangle, so its top edge is a "V" down to the centre */
+.msgPocket { filter: drop-shadow(0 calc(var(--E) * -0.008) calc(var(--E) * 0.02) rgba(40, 25, 15, 0.22)); }
+.msgPocket .msgShape {
+  background: var(--env-front);
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+}
+.msgPocket i { position: absolute; inset: 0; pointer-events: none; }
+.msgPocket .t-l { background: rgba(60, 40, 25, 0.05);  clip-path: polygon(0 0, 50% 50%, 0 100%); }
+.msgPocket .t-r { background: rgba(60, 40, 25, 0.09);  clip-path: polygon(100% 0, 100% 100%, 50% 50%); }
+.msgPocket .t-b { background: rgba(255, 255, 255, 0.3); clip-path: polygon(0 100%, 50% 50%, 100% 100%); }
+
+/* the flap: a triangle hinged on the top edge */
+.msgFlapPos { perspective: calc(var(--E) * 3); perspective-origin: 50% 0; }
+.msgHinge {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 50%;
+  transform-origin: 50% 0;
+  transform: rotateX(var(--fa, 180deg));
+  transform-style: preserve-3d;
+}
+.msgFace {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.msgOuter { background: var(--env-front); }
+.msgInner { background: var(--env-inner); transform: rotateY(180deg); }
+
+.msgWax {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: calc(var(--E) * 0.26);
+  height: auto;
+  translate: -50% -50%;
+  opacity: var(--wax, 0);
+  scale: var(--waxs, 1.25);
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 calc(var(--E) * 0.008) calc(var(--E) * 0.014) rgba(30, 15, 10, 0.45));
+}
+
+/* the happyhalloween note */
+.msgPhoto {
+  --px: 0px; --py: 0px; --pr: 0deg;
+  position: absolute;
+  left: 0; top: 0;
+  width: var(--P);
+  height: var(--P);
+  translate: -50% -50%;
+  transform: translate(var(--px), var(--py)) rotate(var(--pr));
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+  filter: drop-shadow(0 calc(var(--P) * 0.025) calc(var(--P) * 0.04) rgba(40, 25, 15, 0.38));
+}
+.msgPhoto.is-away { visibility: hidden; pointer-events: none; }
+.msgPhoto.is-dragging { cursor: grabbing; }
+.msgPhotoImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; -webkit-user-drag: none; }
+
+.msgText {
+  position: absolute;
+  left: 8%; top: 8%;
+  width: 84%; height: 84%;
+  margin: 0; padding: 0; border: 0; outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--msg-ink);
+  caret-color: var(--msg-ink);
+  font-family: 'JetBrainsMono', monospace;
+  font-size: calc(var(--P) * 0.034);
+  line-height: 1.45;
+  overflow-y: auto;
+  scrollbar-width: none;
+  user-select: text;
+  touch-action: pan-y;
+  cursor: text;
+}
+.msgText::-webkit-scrollbar { display: none; }
+.msgText::selection { background: rgba(112, 20, 33, 0.22); }
+@media (pointer: coarse) { .msgText { font-size: max(16px, calc(var(--P) * 0.034)); } }
+
+.msgPlane {
+  position: absolute;
+  top: 2%; right: 2%;
+  width: calc(var(--P) * var(--plane));
+  aspect-ratio: 1;
+  padding: 0; border: 0;
+  background: none;
+  color: var(--msg-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.msgPlane::before { content: ""; position: absolute; inset: -9px; }
+.msgPlane svg { display: block; width: 100%; height: 100%; }
+.msgPlane.is-off { opacity: 0.35; cursor: default; }
+.msgPlane.is-sending { animation: plane-wait 0.8s ease-in-out infinite alternate; }
+@keyframes plane-wait { to { opacity: 0.35; translate: 4px -4px; } }
+
+.msgError {
+  position: absolute;
+  left: 8%; right: 8%; bottom: 2.5%;
+  text-align: center;
+  font-family: 'JetBrainsMono', monospace;
+  font-size: max(11px, calc(var(--P) * 0.026));
+  color: var(--msg-ink);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.msgError.is-on { opacity: 1; }
+
+/* ===== tinyLam n cutieLam ===== */
+:root {
+  --lam-x: 8%;
+  --lam-y: 9%;
+}
+
+.lamBtn {
+  --scale: 0.88;
+  --d: max(44px, calc(min(100vw, 100dvh) * 0.1 * var(--scale)));
+  --disc: 0.55;
+  --icon: #EBE8E1;
+  position: fixed;
+  z-index: 30;
+  top: var(--lam-y);
+  width: var(--d);
+  height: var(--d);
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--icon);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.tinyLam  { left: var(--lam-x); }
+.cutieLam { left: calc(100% - var(--lam-x)); }
+
+.lamBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--creamLam, #DEDDD3), var(--beigeLam, #ADA08E));
+  opacity: var(--disc);
+  box-shadow: 0 calc(var(--d) * 0.04) calc(var(--d) * 0.12) rgba(40, 25, 15, 0.12);
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+  transition: opacity 0.25s, scale 0.25s;
+  pointer-events: none;
+}
+
+.lamBtn svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  height: 42%;
+  translate: -50% -50%;
+  transition: rotate 0.35s ease;
+  pointer-events: none;
+}
+.lamBtn:active::before { scale: 0.94; }
+.lamBtn:focus-visible { outline: 2px dashed var(--mossLam, #5B6969); outline-offset: 4px; }
+
+@media (hover: hover) {
+  .lamBtn:hover::before { opacity: calc(var(--disc) + 0.2); scale: 1.06; }
+  .tinyLam:hover svg { rotate: -14deg; }
+}
+
+/* tinyLam: only in scene 2 and 3, fades in after the scene change */
+.tinyLam {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+body.scene-2 .tinyLam {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.6s ease 1.1s;
+}
+
+/* cutieLam while the music plays */
+.cutieLam .ico-on  { display: none; }
+.cutieLam .ico-off { display: block; }
+.cutieLam.is-on .ico-on  { display: block; }
+.cutieLam.is-on .ico-off { display: none; }
+.cutieLam.is-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--beigeLam, #ADA08E);
+  animation: cutie-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes cutie-pulse {
+  from { opacity: 0.55; scale: 1; }
+  to   { opacity: 0;    scale: 1.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamBtn::before, .lamBtn svg { transition: none; }
+  .tinyLam, body.scene-2 .tinyLam { transition: none; }
+  .cutieLam.is-on::after { animation: none; opacity: 0; }
+}
+
+/* refine lowkeypolaroid heading and text */
+.lowkeyItem[data-key="lowkeydevil"]     .lowkeynote { color: #9DB1A8; }
+.lowkeyItem[data-key="lowkeyfriends"]   .lowkeynote { color: #B39876; }
+.lowkeyItem[data-key="strawberrypocky"] .lowkeynote { color: #F5F5F5; }
